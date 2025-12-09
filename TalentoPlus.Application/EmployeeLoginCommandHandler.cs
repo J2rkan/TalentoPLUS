@@ -52,4 +52,4 @@ namespace TalentoPlus.Application.Handlers
             };
         }
     }
-}
+}. 
