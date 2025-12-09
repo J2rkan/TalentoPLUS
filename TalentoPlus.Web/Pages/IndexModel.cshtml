@@ -1,0 +1,106 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dashboard de RRHH";
+}
+
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Dashboard Administrativo de TalentoPlus</h1>
+
+<!-- Sección de Tarjetas de Información -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+    <!-- Tarjeta 1: Total de Empleados -->
+    <div class="bg-white shadow-lg rounded-xl p-5 border-l-4 border-indigo-500">
+        <p class="text-sm font-medium text-gray-500">Total de Empleados</p>
+        <p class="text-4xl font-extrabold text-indigo-700 mt-1">@Model.TotalEmployees</p>
+    </div>
+
+    <!-- Tarjeta 2: Empleados en Vacaciones -->
+    <div class="bg-white shadow-lg rounded-xl p-5 border-l-4 border-yellow-500">
+        <p class="text-sm font-medium text-gray-500">En Vacaciones</p>
+        <p class="text-4xl font-extrabold text-yellow-700 mt-1">@Model.EmployeesOnVacation</p>
+    </div>
+
+    <!-- Tarjeta 3: Empleados Activos -->
+    <div class="bg-white shadow-lg rounded-xl p-5 border-l-4 border-green-500">
+        <p class="text-sm font-medium text-gray-500">Empleados Activos</p>
+        <p class="text-4xl font-extrabold text-green-700 mt-1">@Model.ActiveEmployees</p>
+    </div>
+</div>
+
+<!-- Sección de Inteligencia Artificial (AI) -->
+<div class="bg-white shadow-2xl rounded-xl p-6 mb-10 border-t-4 border-blue-600">
+    <h2 class="text-2xl font-semibold text-blue-700 mb-4 flex items-center">
+        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1v-3.25M7 11h10M11 11v5m-1-5a2 2 0 11-4 0 2 2 0 014 0zm6 0a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        Asistente de Consulta Inteligente (AI)
+    </h2>
+    <p class="text-gray-600 mb-4">Pregunta en lenguaje natural sobre los datos de los empleados, por ejemplo: "¿Cuántos auxiliares hay en Tecnología?"</p>
+    
+    <form id="aiQueryForm">
+        <div class="flex space-x-3">
+            <input type="text" id="aiQueryText" name="query" placeholder="Escribe tu consulta aquí..."
+                   class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 transition duration-150" required />
+            <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-150 shadow-md">
+                Consultar
+            </button>
+        </div>
+    </form>
+    
+    <div id="aiResult" class="mt-4 p-4 border border-dashed border-blue-300 rounded-lg bg-blue-50 hidden">
+        <p class="font-medium text-blue-800">Resultado de la IA:</p>
+        <p id="aiResponseText" class="text-blue-700 mt-1"></p>
+    </div>
+    
+    <div id="aiLoading" class="mt-4 hidden">
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+        <span class="text-blue-600 ml-2">Analizando la base de datos...</span>
+    </div>
+
+    <div id="aiError" class="mt-4 p-4 border border-red-300 rounded-lg bg-red-50 text-red-800 hidden">
+        Hubo un error al procesar tu consulta.
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('aiQueryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const queryText = document.getElementById('aiQueryText').value;
+            const resultDiv = document.getElementById('aiResult');
+            const responseText = document.getElementById('aiResponseText');
+            const loadingDiv = document.getElementById('aiLoading');
+            const errorDiv = document.getElementById('aiError');
+
+            resultDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+            loadingDiv.classList.remove('hidden');
+
+            try {
+                // Llama al endpoint de IA (Lo crearemos en un Controller de la Web App)
+                const response = await fetch('/api/dashboard/ai-query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ query: queryText })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                responseText.textContent = data.result;
+                resultDiv.classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error fetching AI result:', error);
+                errorDiv.classList.remove('hidden');
+                responseText.textContent = '';
+            } finally {
+                loadingDiv.classList.add('hidden');
+            }
+        });
+    </script>
+}

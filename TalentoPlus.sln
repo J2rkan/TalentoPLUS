@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.Domain", "TalentoPlus.Domain\TalentoPlus.Domain.csproj", "{81E74EB7-BA5D-4927-8E1B-4C139F9DFBE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.Application", "TalentoPlus.Application\TalentoPlus.Application.csproj", "{CC60AD76-BEE6-47A6-B834-6BBF0B4CEA3E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.Infrastructure", "TalentoPlus.Infrastructure\TalentoPlus.Infrastructure.csproj", "{FB08B47C-94FF-43E9-965E-5EC55E980326}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.API", "TalentoPlus.API\TalentoPlus.API.csproj", "{217EE5E6-2C48-4ADA-ABE0-11DF52536393}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.Web", "TalentoPlus.Web\TalentoPlus.Web.csproj", "{BFD73F08-67BE-4588-BF97-B1E0F79CFDC4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{81E74EB7-BA5D-4927-8E1B-4C139F9DFBE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{81E74EB7-BA5D-4927-8E1B-4C139F9DFBE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{81E74EB7-BA5D-4927-8E1B-4C139F9DFBE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{81E74EB7-BA5D-4927-8E1B-4C139F9DFBE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CC60AD76-BEE6-47A6-B834-6BBF0B4CEA3E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CC60AD76-BEE6-47A6-B834-6BBF0B4CEA3E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CC60AD76-BEE6-47A6-B834-6BBF0B4CEA3E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CC60AD76-BEE6-47A6-B834-6BBF0B4CEA3E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FB08B47C-94FF-43E9-965E-5EC55E980326}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FB08B47C-94FF-43E9-965E-5EC55E980326}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FB08B47C-94FF-43E9-965E-5EC55E980326}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FB08B47C-94FF-43E9-965E-5EC55E980326}.Release|Any CPU.Build.0 = Release|Any CPU
+		{217EE5E6-2C48-4ADA-ABE0-11DF52536393}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{217EE5E6-2C48-4ADA-ABE0-11DF52536393}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{217EE5E6-2C48-4ADA-ABE0-11DF52536393}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{217EE5E6-2C48-4ADA-ABE0-11DF52536393}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BFD73F08-67BE-4588-BF97-B1E0F79CFDC4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BFD73F08-67BE-4588-BF97-B1E0F79CFDC4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BFD73F08-67BE-4588-BF97-B1E0F79CFDC4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BFD73F08-67BE-4588-BF97-B1E0F79CFDC4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
