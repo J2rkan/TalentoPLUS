@@ -1,0 +1,36 @@
+version: '3.4'
+
+services:
+  web:
+    image: talentoplus-web
+    build:
+      context: .
+      dockerfile: TalentoPlus.Web/Dockerfile
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=bpzhifroodc8ernvhpmo-postgresql.services.clever-cloud.com;Port=50013;Database=bpzhifroodc8ernvhpmo;Username=urfijvmmucyry98abpc7;Password=jp5jkEtVdmBCDMFaAOEMk1HVJ8JeEI
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Email__Host=smtp.example.com
+      - Email__Port=587
+      - Email__Username=user
+      - Email__Password=pass
+      - Gemini__ApiKey=YOUR_API_KEY
+    ports:
+      - "5000:80"
+
+  api:
+    image: talentoplus-api
+    build:
+      context: .
+      dockerfile: TalentoPlus.API/Dockerfile
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=bpzhifroodc8ernvhpmo-postgresql.services.clever-cloud.com;Port=50013;Database=bpzhifroodc8ernvhpmo;Username=urfijvmmucyry98abpc7;Password=jp5jkEtVdmBCDMFaAOEMk1HVJ8JeEI
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Jwt__Key=ThisIsASecretKeyForJwtTokenGeneration123!
+      - Jwt__Issuer=TalentoPlusAPI
+      - Jwt__Audience=TalentoPlusUsers
+      - Email__Host=smtp.example.com
+      - Email__Port=587
+      - Email__Username=user
+      - Email__Password=pass
+    ports:
+      - "5001:80"

@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using TalentoPlus.Domain.Entities;
 
 namespace TalentoPlus.Application;
@@ -16,9 +17,9 @@ public class GetEmployeeListQueryHandler
         try
         {
             var employees = await _employeeRepository.Query()
-                .Include(e => e.Deparment)
-                .Include(e => e.Jobtitle)
-                .Select(e new EmployeeDto
+                .Include(e => e.Department)
+                .Include(e => e.JobTitle)
+                .Select(e => new EmployeeDto
                 {
                     Id = e.Id,
                     DocumentNumber = e.DocumentNumber,

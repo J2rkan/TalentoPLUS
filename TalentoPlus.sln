@@ -1,5 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# 
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.Domain", "TalentoPlus.Domain\TalentoPlus.Domain.csproj", "{81E74EB7-BA5D-4927-8E1B-4C139F9DFBE3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.Application", "TalentoPlus.Application\TalentoPlus.Application.csproj", "{CC60AD76-BEE6-47A6-B834-6BBF0B4CEA3E}"
@@ -9,6 +10,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.API", "TalentoPlus.API\TalentoPlus.API.csproj", "{217EE5E6-2C48-4ADA-ABE0-11DF52536393}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.Web", "TalentoPlus.Web\TalentoPlus.Web.csproj", "{BFD73F08-67BE-4588-BF97-B1E0F79CFDC4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalentoPlus.Tests", "TalentoPlus.Tests\TalentoPlus.Tests.csproj", "{CEB8E107-900C-4E7C-97D2-D5B876C641E0}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -36,5 +39,9 @@ Global
 		{BFD73F08-67BE-4588-BF97-B1E0F79CFDC4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BFD73F08-67BE-4588-BF97-B1E0F79CFDC4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BFD73F08-67BE-4588-BF97-B1E0F79CFDC4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CEB8E107-900C-4E7C-97D2-D5B876C641E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CEB8E107-900C-4E7C-97D2-D5B876C641E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CEB8E107-900C-4E7C-97D2-D5B876C641E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CEB8E107-900C-4E7C-97D2-D5B876C641E0}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

@@ -3,8 +3,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.EntityFrameworkCore;
 using TalentoPlus.Infrastructure.Persistence;
-using TalentoPlus.Api.Extensions;
+using TalentoPlus.API;
 using Microsoft.AspNetCore.Identity;
+using TalentoPlus.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,7 +30,7 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddDefaultTokenProviders();
 
 // 3. Configuración de Servicios de Clean Architecture
-builder.Services.AddCoreServices(); // Extensión que acabamos de crear
+builder.Services.AddCoreServices(builder.Configuration); // Extensión que acabamos de crear
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
+using TalentoPlus.Domain;
 using TalentoPlus.Domain.Interfaces;
 using TalentoPlus.Application.Queries;
 using TalentoPlus.Domain.Entities;

@@ -1,10 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using TalentoPlus.Domain.Entities;
+using TalentoPlus.Infrastructure.Persistence;
+using TalentoPlus.Infrastructure.Exceptions;
+
 namespace TalentoPlus.Infrastructure;
 
 public class GenericRepository<T> : IGenericRepository<T> where T : class
 {
-    protected readonly AppBbContext _context;
+    protected readonly AppDbContext _context;
 
-    public GenericRepository(AppBbContext context)
+    public GenericRepository(AppDbContext context)
     {
         _context = context; 
     }
@@ -14,7 +19,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         return _context.Set<T>().AsQueryable();
     }
 
-    public async Task<T> GetByAsync(int id)
+    public async Task<T> GetIdAsync(int id)
     {
         try
         {
@@ -26,15 +31,49 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
         }
     }
 
-    public async Task<IReadOnlyList<T>> GeAllAsync()
+    public async Task<IReadOnlyList<T>> GetAllAsync()
     {
         try
         {
             return await _context.Set<T>().ToListAsync();
-            }
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException($"Error fetching all entities of type {typeof(T).Name}.", ex);
+        }
+    }
+
+    public async Task AddAsync(T entity)
+    {
+        try
+        {
+            await _context.Set<T>().AddAsync(entity);
+            await _context.SaveChangesAsync();
+        }
         catch (Exception ex)
         {
             throw new RepositoryException($"Error adding entity of type {typeof(T).Name}.", ex);
+        }
+    }
+
+    public async Task<T> GetByIdAsync(int id)
+    {
+        return await GetIdAsync(id);
+    }
+
+    public async Task UpdateAsync(T entity)
+    {
+        Update(entity);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        var entity = await GetIdAsync(id);
+        if (entity != null)
+        {
+            Delete(entity);
+            await _context.SaveChangesAsync();
         }
     }
 
@@ -42,7 +81,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
     {
         try
         {
-            _context.Set<T>()Update(entity);
+            _context.Set<T>().Update(entity);
             _context.SaveChanges();
         }
         catch (Exception ex)
@@ -50,12 +89,13 @@ public class GenericRepository<T> : IGenericRepository<T> where T : class
             throw new RepositoryException($"Error updating entity of type {typeof(T).Name}.", ex);
         }
     }
+
     public void Delete(T entity)
     {
         try
         {
             _context.Set<T>().Remove(entity);
-            _context.SaveChanges(); // Persiste el cambio
+            _context.SaveChanges();
         }
         catch (Exception ex)
         {

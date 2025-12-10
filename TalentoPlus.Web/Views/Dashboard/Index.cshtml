@@ -1,0 +1,213 @@
+@{
+    ViewData["Title"] = "Dashboard - TalentoPlus";
+}
+
+<div class="container-fluid py-4">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="display-5 fw-bold text-primary mb-2">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </h1>
+                    <p class="text-muted">Bienvenido al panel de control de TalentoPlus</p>
+                </div>
+                <div>
+                    <span class="badge bg-success bg-opacity-10 text-success fs-6 px-3 py-2">
+                        <i class="bi bi-calendar-check me-1"></i>
+                        @DateTime.Now.ToString("dd MMMM yyyy", new System.Globalization.CultureInfo("es-ES"))
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1 small">Total Empleados</p>
+                            <h2 class="fw-bold mb-0">@ViewBag.TotalEmployees</h2>
+                        </div>
+                        <div class="bg-primary bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-people-fill text-primary fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1 small">Empleados Activos</p>
+                            <h2 class="fw-bold mb-0 text-success">@ViewBag.ActiveEmployees</h2>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-check-circle-fill text-success fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1 small">Empleados Inactivos</p>
+                            <h2 class="fw-bold mb-0 text-secondary">@ViewBag.OnLeaveEmployees</h2>
+                        </div>
+                        <div class="bg-secondary bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-dash-circle-fill text-secondary fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1 small">Departamentos</p>
+                            <h2 class="fw-bold mb-0 text-info">3</h2>
+                        </div>
+                        <div class="bg-info bg-opacity-10 p-3 rounded">
+                            <i class="bi bi-building text-info fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Row -->
+    <div class="row g-4">
+        <!-- AI Query Section -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow h-100">
+                <div class="card-header bg-gradient-primary text-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-robot me-2"></i>Consultas Inteligentes con IA
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">
+                        Realiza consultas en lenguaje natural sobre los empleados y obtén respuestas instantáneas.
+                    </p>
+                    
+                    <form asp-action="AskAi" method="post">
+                        <div class="mb-3">
+                            <label for="query" class="form-label fw-semibold">
+                                <i class="bi bi-chat-dots me-1"></i>Tu consulta
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-light border-end-0">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" 
+                                       class="form-control border-start-0 ps-0" 
+                                       id="query" 
+                                       name="query" 
+                                       placeholder="Ejemplo: ¿Cuántos empleados hay en Tecnología?" 
+                                       required />
+                            </div>
+                            <div class="form-text">
+                                <i class="bi bi-lightbulb me-1"></i>
+                                Ejemplos: "Mostrar empleados activos", "¿Cuál es el salario promedio?", "Empleados con nivel de Maestría"
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg px-4">
+                            <i class="bi bi-send-fill me-2"></i>Consultar
+                        </button>
+                    </form>
+
+                    @if (ViewBag.AiResponse != null)
+                    {
+                        <div class="mt-4">
+                            <div class="alert alert-success border-0 shadow-sm">
+                                <div class="d-flex align-items-start">
+                                    <div class="me-3">
+                                        <i class="bi bi-chat-left-quote-fill text-success fs-3"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="alert-heading">Respuesta:</h6>
+                                        <p class="mb-0">@ViewBag.AiResponse</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">
+                        <i class="bi bi-lightning-fill me-2 text-warning"></i>Acciones Rápidas
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-3">
+                        <a href="/Employees" class="btn btn-outline-primary btn-lg text-start">
+                            <i class="bi bi-people me-2"></i>Ver Todos los Empleados
+                        </a>
+                        <a href="/Employees/Create" class="btn btn-outline-success btn-lg text-start">
+                            <i class="bi bi-person-plus me-2"></i>Agregar Nuevo Empleado
+                        </a>
+                        <button type="button" class="btn btn-outline-info btn-lg text-start" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                            <i class="bi bi-robot me-2"></i>Consulta con IA
+                        </button>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h6 class="mb-3 text-muted small">Información del Sistema</h6>
+                    <div class="small text-muted">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span><i class="bi bi-server me-1"></i>Estado:</span>
+                            <span class="badge bg-success">Online</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span><i class="bi bi-database me-1"></i>Base de Datos:</span>
+                            <span class="badge bg-info">PostgreSQL</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span><i class="bi bi-cloud me-1"></i>Servidor:</span>
+                            <span class="badge bg-secondary">Clever Cloud</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .card {
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+</style>

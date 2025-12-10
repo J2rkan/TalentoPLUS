@@ -1,4 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
+using TalentoPlus.Application;
+using TalentoPlus.Application.Handlers;
+using TalentoPlus.Domain.Entities;
 
 namespace TalentoPlus.API;
 
@@ -45,7 +48,7 @@ public class EmployeesController : ControllerBase
                 
                 int newEmployeeId = await _createHandler.Handle(command);
                 
-                /
+                // Return created employee ID
                 return CreatedAtAction(nameof(GetById), new { id = newEmployeeId }, newEmployeeId);
             }
             catch (ApplicationException ex)

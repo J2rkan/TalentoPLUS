@@ -1,8 +1,8 @@
 using System.Threading.Tasks;
 using TalentoPlus.Domain.Interfaces;
+using TalentoPlus.Domain.Entities;
 using TalentoPlus.Application.Commands;
 using TalentoPlus.Application.DTOs;
-using TalentoPlus.Infrastructure.Exceptions;
 using System;
 
 namespace TalentoPlus.Application.Handlers
@@ -52,4 +52,4 @@ namespace TalentoPlus.Application.Handlers
             };
         }
     }
-}. 
+}

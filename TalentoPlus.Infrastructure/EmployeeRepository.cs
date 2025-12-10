@@ -1,4 +1,7 @@
+using Microsoft.EntityFrameworkCore;
 using TalentoPlus.Domain.Entities;
+using TalentoPlus.Infrastructure.Persistence;
+using TalentoPlus.Infrastructure.Exceptions;
 
 namespace TalentoPlus.Infrastructure;
 
@@ -8,8 +11,20 @@ public class EmployeeRepository : GenericRepository<Employee>, IEmployeeReposito
     {
     }
 
+    public async Task<Employee> GetByDocumentNumberAsync(string documentNumber)
+    {
+        try
+        {
+            return await _context.Employees
+                .FirstOrDefaultAsync(e => e.DocumentNumber == documentNumber);
+        }
+        catch (Exception ex)
+        {
+            throw new RepositoryException("Error finding employee by document number.", ex);
+        }
+    }
     
-    public async Task<Employee> GetByDocumentAndEmailAsync(string document, string email)
+    public async Task<Employee> GetDocumentAndEmailAsync(string document, string email)
     {
         try
         {

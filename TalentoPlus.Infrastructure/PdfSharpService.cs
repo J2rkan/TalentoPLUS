@@ -1,89 +1,52 @@
-using System;
-using System.IO;
-using System.Threading.Tasks;
-using PdfSharpCore.Drawing;
-using PdfSharpCore.Pdf;
+using PdfSharp.Drawing;
+using PdfSharp.Pdf;
+using TalentoPlus.Domain;
 using TalentoPlus.Domain.Entities;
-using TalentoPlus.Domain.Interfaces;
 
-namespace TalentoPlus.Infrastructure.Services
+namespace TalentoPlus.Infrastructure;
+
+public class PdfSharpService : IPdfService
 {
-    // Implementación del servicio de generación de PDF utilizando PdfSharpCore.
-    public class PdfSharpService : IPdfService
+    public Task<byte[]> GenerateResumePdfAsync(Employee employee)
     {
-        public Task<byte[]> GenerateResumePdfAsync(Employee employee)
+        using (var stream = new MemoryStream())
         {
-            // Usamos Task.Run para evitar bloquear el hilo, aunque PdfSharp no es inherentemente async.
-            return Task.Run(() =>
-            {
-                var document = new PdfDocument();
-                document.Info.Title = $"Hoja de Vida - {employee.FirstName} {employee.LastName}";
-                var page = document.AddPage();
-                var gfx = XGraphics.FromPdfPage(page);
-                var fontTitle = new XFont("Arial", 16, XFontStyle.Bold);
-                var fontSection = new XFont("Arial", 12, XFontStyle.Bold);
-                var fontNormal = new XFont("Arial", 10, XFontStyle.Regular);
+            var document = new PdfDocument();
+            var page = document.AddPage();
+            var gfx = XGraphics.FromPdfPage(page);
+            var fontTitle = new XFont("Verdana", 20, XFontStyleEx.Bold);
+            var fontRegular = new XFont("Verdana", 12, XFontStyleEx.Regular);
 
-                int y = 50;
-                int leftMargin = 50;
-                int lineHeight = 18;
+            gfx.DrawString("Hoja de Vida", fontTitle, XBrushes.Black, new XRect(0, 20, page.Width, page.Height), XStringFormats.TopCenter);
 
-                // --- 1. Encabezado ---
-                gfx.DrawString("HOJA DE VIDA SIMPLIFICADA", fontTitle, XBrushes.DarkBlue, leftMargin, y);
-                y += lineHeight * 2;
-                
-                // --- 2. Datos Personales ---
-                gfx.DrawString("DATOS PERSONALES", fontSection, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
+            int y = 60;
+            int x = 40;
+            int lineHeight = 20;
 
-                gfx.DrawString($"Nombre Completo: {employee.FirstName} {employee.LastName}", fontNormal, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
-                gfx.DrawString($"Documento: {employee.DocumentNumber}", fontNormal, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
+            DrawLine(gfx, fontRegular, x, ref y, $"Nombre: {employee.FirstName} {employee.LastName}");
+            DrawLine(gfx, fontRegular, x, ref y, $"Documento: {employee.DocumentNumber}");
+            DrawLine(gfx, fontRegular, x, ref y, $"Email: {employee.Email}");
+            DrawLine(gfx, fontRegular, x, ref y, $"Cargo: {employee.JobTitle?.Name ?? "N/A"}");
+            DrawLine(gfx, fontRegular, x, ref y, $"Departamento: {employee.Department?.Name ?? "N/A"}");
+            DrawLine(gfx, fontRegular, x, ref y, $"Nivel Educativo: {employee.EducationLevel?.Name ?? "N/A"}");
+            DrawLine(gfx, fontRegular, x, ref y, $"Salario: {employee.Salary:C}");
+            DrawLine(gfx, fontRegular, x, ref y, $"Fecha Ingreso: {employee.HireDate.ToShortDateString()}");
+            DrawLine(gfx, fontRegular, x, ref y, $"Estado: {employee.Status}");
+            
+            y += 20;
+            DrawLine(gfx, fontRegular, x, ref y, "Perfil Profesional:");
+            var profileRect = new XRect(x, y, page.Width - 2 * x, 100);
+            // Simple text wrapping is complex in PdfSharp, just drawing string for now
+            gfx.DrawString(employee.ProfessionalProfile ?? "Sin perfil", fontRegular, XBrushes.Black, profileRect, XStringFormats.TopLeft);
 
-                // --- 3. Perfil Profesional ---
-                gfx.DrawString("PERFIL PROFESIONAL", fontSection, XBrushes.Black, leftMargin, y + lineHeight);
-                y += lineHeight * 2;
-                // Dividir el perfil en varias líneas si es largo
-                var profileLines = employee.ProfessionalProfile.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
-                foreach (var line in profileLines)
-                {
-                    gfx.DrawString(line, fontNormal, XBrushes.Black, leftMargin, y);
-                    y += lineHeight;
-                }
-                y += lineHeight;
-
-                // --- 4. Información Laboral y Académica ---
-                gfx.DrawString("INFORMACIÓN LABORAL", fontSection, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
-                gfx.DrawString($"Departamento: {employee.Department?.Name ?? "N/A"}", fontNormal, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
-                gfx.DrawString($"Cargo: {employee.JobTitle?.Name ?? "N/A"}", fontNormal, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
-                gfx.DrawString($"Salario: ${employee.Salary:N0}", fontNormal, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
-                gfx.DrawString($"Fecha de Ingreso: {employee.HireDate:dd/MM/yyyy}", fontNormal, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
-                gfx.DrawString($"Estado: {employee.Status}", fontNormal, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
-
-                gfx.DrawString("NIVEL EDUCATIVO", fontSection, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
-                gfx.DrawString($"Nivel: {employee.EducationLevel?.Name ?? "N/A"}", fontNormal, XBrushes.Black, leftMargin, y);
-                y += lineHeight * 2;
-                
-                // --- 5. Contacto ---
-                gfx.DrawString("DATOS DE CONTACTO", fontSection, XBrushes.Black, leftMargin, y);
-                y += lineHeight;
-                gfx.DrawString($"Email: {employee.Email}", fontNormal, XBrushes.Black, leftMargin, y);
-
-                // --- Conversión a Byte Array ---
-                using (var ms = new MemoryStream())
-                {
-                    document.Save(ms);
-                    return ms.ToArray();
-                }
-            });
+            document.Save(stream, false);
+            return Task.FromResult(stream.ToArray());
         }
+    }
+
+    private void DrawLine(XGraphics gfx, XFont font, int x, ref int y, string text)
+    {
+        gfx.DrawString(text, font, XBrushes.Black, x, y);
+        y += 20;
     }
 }

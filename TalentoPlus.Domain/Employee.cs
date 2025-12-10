@@ -1,6 +1,6 @@
 using TalentoPlus.Domain.Entities;
 
-namespace TalentoPlus.Domain.Entities
+namespace TalentoPlus.Domain.Entities;
 
 
     public class Employee
@@ -13,6 +13,9 @@ namespace TalentoPlus.Domain.Entities
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
+        public DateTime? BirthDate { get; set; }
+        public string? Address { get; set; }
+        public string? PhoneNumber { get; set; }
         public string ProfessionalProfile { get; set; } 
         
         
@@ -29,6 +32,16 @@ namespace TalentoPlus.Domain.Entities
         public virtual Department Department { get; set; }
         public virtual JobTitle JobTitle { get; set; }
         public virtual EducationLevel EducationLevel { get; set; }
+
+    // Temporary properties for Excel import (not mapped to database)
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+    public string? DepartmentName { get; set; }
+    
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+    public string? JobTitleName { get; set; }
+    
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
+    public string? EducationLevelName {get; set; }
 
 
         public Employee() { }

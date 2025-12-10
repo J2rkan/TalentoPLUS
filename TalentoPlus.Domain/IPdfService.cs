@@ -1,3 +1,5 @@
+using TalentoPlus.Domain.Entities;
+
 namespace TalentoPlus.Domain;
 
 public interface IPdfService
