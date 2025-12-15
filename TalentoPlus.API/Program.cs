@@ -42,10 +42,16 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c => 
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "TalentoPlus API V1");
+        c.RoutePrefix = string.Empty;  // Set Swagger UI at the root
+    });
 }
+// Ensure Swagger is always on for debugging if needed, but for now keep nicely inside Dev check or move out if issues persist.
+// For this fix, let's just move it to root.
 
-app.UseHttpsRedirection();
+// app.UseHttpsRedirection();
 app.UseRouting(); // Importante para que CORS funcione
 
 app.UseCors("CorsPolicy"); // Usar la política de CORS definida

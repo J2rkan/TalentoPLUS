@@ -15,7 +15,7 @@ services:
       - Email__Password=pass
       - Gemini__ApiKey=YOUR_API_KEY
     ports:
-      - "5000:80"
+      - "5000:8080"
 
   api:
     image: talentoplus-api
@@ -33,4 +33,4 @@ services:
       - Email__Username=user
       - Email__Password=pass
     ports:
-      - "5001:80"
+      - "5001:8080"
