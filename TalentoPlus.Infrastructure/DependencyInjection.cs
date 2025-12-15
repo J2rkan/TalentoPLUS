@@ -39,6 +39,12 @@ public static class DependencyInjection
 
         // Register Application Handlers
         services.AddScoped<TalentoPlus.Application.Handlers.AiQueryHandler>();
+        
+        // Register JWT Service
+        services.AddScoped<IJwtService, Services.JwtService>();
+
+        // Configure PDFSharp Font Resolver
+        PdfSharp.Fonts.GlobalFontSettings.FontResolver = new CustomFontResolver();
 
         return services;
     }

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using TalentoPlus.Application;
 using TalentoPlus.Application.Handlers;
 using TalentoPlus.Domain.Entities;
+using TalentoPlus.Domain.Interfaces;
 
 namespace TalentoPlus.API;
 
@@ -13,23 +14,22 @@ public class EmployeesController : ControllerBase
         private readonly CreateEmployeeCommandHandler _createHandler;
         private readonly GetEmployeeListQueryHandler _listHandler;
         
-        
-        private readonly IReadOnlyList<Department> _departments;
-        private readonly IReadOnlyList<JobTitle> _jobTitles;
-        private readonly IReadOnlyList<EducationLevel> _educationLevels;
+        private readonly IGenericRepository<Department> _departmentRepository;
+        private readonly IGenericRepository<JobTitle> _jobTitleRepository;
+        private readonly IGenericRepository<EducationLevel> _educationLevelRepository;
 
         public EmployeesController(
             CreateEmployeeCommandHandler createHandler, 
             GetEmployeeListQueryHandler listHandler,
-            IReadOnlyList<Department> departments,
-            IReadOnlyList<JobTitle> jobTitles,
-            IReadOnlyList<EducationLevel> educationLevels)
+            IGenericRepository<Department> departmentRepository,
+            IGenericRepository<JobTitle> jobTitleRepository,
+            IGenericRepository<EducationLevel> educationLevelRepository)
         {
             _createHandler = createHandler;
             _listHandler = listHandler;
-            _departments = departments;
-            _jobTitles = jobTitles;
-            _educationLevels = educationLevels;
+            _departmentRepository = departmentRepository;
+            _jobTitleRepository = jobTitleRepository;
+            _educationLevelRepository = educationLevelRepository;
         }
 
         
@@ -77,26 +77,28 @@ public class EmployeesController : ControllerBase
         
         [HttpGet("catalogs/departments")]
         [ProducesResponseType(typeof(IReadOnlyList<Department>), 200)]
-        public IActionResult GetDepartments()
+        public async Task<IActionResult> GetDepartments()
         {
-            
-            return Ok(_departments);
+            var departments = await _departmentRepository.GetAllAsync();
+            return Ok(departments);
         }
         
         
         [HttpGet("catalogs/jobtitles")]
         [ProducesResponseType(typeof(IReadOnlyList<JobTitle>), 200)]
-        public IActionResult GetJobTitles()
+        public async Task<IActionResult> GetJobTitles()
         {
-            return Ok(_jobTitles);
+            var jobTitles = await _jobTitleRepository.GetAllAsync();
+            return Ok(jobTitles);
         }
         
         
         [HttpGet("catalogs/educationlevels")]
         [ProducesResponseType(typeof(IReadOnlyList<EducationLevel>), 200)]
-        public IActionResult GetEducationLevels()
+        public async Task<IActionResult> GetEducationLevels()
         {
-            return Ok(_educationLevels);
+            var educationLevels = await _educationLevelRepository.GetAllAsync();
+            return Ok(educationLevels);
         }
         
         

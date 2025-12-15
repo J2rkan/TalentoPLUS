@@ -7,12 +7,12 @@ using System;
 
 namespace TalentoPlus.Application.Handlers
 {
-    // Handler para el inicio de sesión de los empleados y generación del JWT.
+    // Handler for employee login and JWT generation.
     public class EmployeeLoginCommandHandler
     {
-        // En este prototipo, simulamos la validación de credenciales con el número de documento como contraseña.
-        // En una aplicación real, se usaría un servicio de Identity con hashing de contraseñas.
-        private const string SimulatedPassword = "12345"; // Contraseña de prueba para todos los empleados
+        // In this prototype, we simulate credential validation using the document number as the password.
+        // In a real application, an Identity service with password hashing would be used.
+        private const string SimulatedPassword = "12345"; // Test password for all employees
 
         private readonly IEmployeeRepository _employeeRepository;
         private readonly IJwtService _jwtService;
@@ -25,7 +25,7 @@ namespace TalentoPlus.Application.Handlers
 
         public async Task<AuthTokenDto> Handle(EmployeeLoginCommand command)
         {
-            // 1. Buscar al empleado por número de documento
+            // 1. Find employee by document number
             var employee = await _employeeRepository.GetByDocumentNumberAsync(command.DocumentNumber);
 
             if (employee == null)
@@ -33,20 +33,20 @@ namespace TalentoPlus.Application.Handlers
                 throw new ApplicationException("Credenciales inválidas o empleado no encontrado.");
             }
 
-            // 2. Simular validación de contraseña
+            // 2. Simulate password validation
             if (command.Password != SimulatedPassword)
             {
                 throw new ApplicationException("Contraseña incorrecta.");
             }
             
-            // 3. Generar el token JWT
+            // 3. Generate JWT token
             var token = _jwtService.GenerateToken(employee);
 
-            // 4. Retornar el DTO con el token
+            // 4. Return DTO with token
             return new AuthTokenDto
             {
                 Token = token,
-                ExpiresIn = 604800, // 7 días en segundos
+                ExpiresIn = 604800, // 7 days in seconds
                 EmployeeId = employee.Id,
                 FullName = $"{employee.FirstName} {employee.LastName}"
             };

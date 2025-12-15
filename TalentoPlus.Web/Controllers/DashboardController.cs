@@ -35,24 +35,30 @@ public class DashboardController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> AskAi([FromBody] AiQueryRequest request)
+    public async Task<IActionResult> AskAi([FromForm] string query)
     {
-        if (string.IsNullOrWhiteSpace(request.Query))
+        if (string.IsNullOrWhiteSpace(query))
         {
             return BadRequest(new { Message = "Query cannot be empty." });
         }
 
-        var query = new AiQuery { Query = request.Query };
+        var aiQuery = new AiQuery { Query = query };
         try
         {
-            var result = await _aiQueryHandler.Handle(query);
-            return Ok(result);
+            var result = await _aiQueryHandler.Handle(aiQuery);
+            ViewBag.AiResponse = result.Result;
+            
+            // Re-populate stats for the view
+            var employees = await _employeeRepository.GetAllAsync();
+            ViewBag.TotalEmployees = employees.Count();
+            ViewBag.OnLeave = employees.Count(e => e.Status == Domain.Entities.EmployeeStatus.Inactive);
+            ViewBag.Active = employees.Count(e => e.Status == Domain.Entities.EmployeeStatus.Active);
+            
+            return View("Index");
         }
         catch (Exception ex)
         {
             return BadRequest(new { Message = ex.Message });
         }
     }
-
-    public record AiQueryRequest(string Query);
 }

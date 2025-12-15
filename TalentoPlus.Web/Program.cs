@@ -4,13 +4,13 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using TalentoPlus.Infrastructure.Persistence;
-using TalentoPlus.Web.Extensions; // Para registrar servicios de Clean Architecture
-using TalentoPlus.Web.Data; // Para los servicios de Identity y Seed Data
+using TalentoPlus.Web.Extensions; // To register Clean Architecture services
+using TalentoPlus.Web.Data; // For Identity services and Seed Data
 using System;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Configuración de la Base de Datos (PostgreSQL)
+// 1. Database Configuration (PostgreSQL)
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
         b => b.MigrationsAssembly("TalentoPlus.Infrastructure"))); 
@@ -30,14 +30,14 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Account/AccessDenied";
 });
 
-// 3. Configuración de Servicios (MVC/Razor Pages y Clases de Clean Architecture)
+// 3. Service Configuration (MVC/Razor Pages and Clean Architecture Classes)
 builder.Services.AddRazorPages();
-builder.Services.AddControllersWithViews(); // Si se usa MVC para partes
-builder.Services.AddCoreServices(builder.Configuration); // Extensión para Repositorios, Handlers, etc.
+builder.Services.AddControllersWithViews(); // If MVC is used for parts
+builder.Services.AddCoreServices(builder.Configuration); // Extension for Repositories, Handlers, etc.
 
 var app = builder.Build();
 
-// Configuración del Pipeline HTTP
+// HTTP Pipeline Configuration
 if (app.Environment.IsDevelopment())
 {
     app.UseDeveloperExceptionPage();
@@ -53,7 +53,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-// Autenticación y Autorización son cruciales para el módulo del Admin
+// Authentication and Authorization are crucial for the Admin module
 app.UseAuthentication();
 app.UseAuthorization();
 
@@ -62,7 +62,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// 4. Aplicar Migraciones y Crear Usuario Administrador Inicial
+// 4. Apply Migrations and Create Initial Admin User
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -72,10 +72,10 @@ using (var scope = app.Services.CreateScope())
 
     try
     {
-        // Aplicar Migraciones
+        // Apply Migrations
         context.Database.Migrate();
 
-        // Inicializar datos (Seed Data)
+        // Initialize data (Seed Data)
         await IdentityDataSeeder.SeedRolesAsync(roleManager);
         await IdentityDataSeeder.SeedAdminUserAsync(userManager, roleManager);
         

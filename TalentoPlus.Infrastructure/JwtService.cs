@@ -9,8 +9,8 @@ using TalentoPlus.Domain.Interfaces;
 
 namespace TalentoPlus.Infrastructure.Services
 {
-    // Servicio para generar tokens JWT.
-    // Los secretos y la configuración se obtienen de appsettings.json o variables de entorno.
+    // Service to generate JWT tokens.
+    // Secrets and configuration are obtained from appsettings.json or environment variables.
     public class JwtService : IJwtService
     {
         private readonly IConfiguration _configuration;
@@ -21,10 +21,10 @@ namespace TalentoPlus.Infrastructure.Services
         public JwtService(IConfiguration configuration)
         {
             _configuration = configuration;
-            // Configuración leída de la sección 'JwtSettings'
-            _securityKey = _configuration["JwtSettings:Key"] ?? throw new InvalidOperationException("JwtSettings:Key is missing.");
-            _issuer = _configuration["JwtSettings:Issuer"] ?? "TalentoPlus.Api";
-            _audience = _configuration["JwtSettings:Audience"] ?? "TalentoPlus.Employees";
+            // Configuration read from 'Jwt' section
+            _securityKey = _configuration["Jwt:Key"] ?? throw new InvalidOperationException("Jwt:Key is missing.");
+            _issuer = _configuration["Jwt:Issuer"] ?? "TalentoPlus.Api";
+            _audience = _configuration["Jwt:Audience"] ?? "TalentoPlus.Employees";
         }
 
         public string GenerateToken(Employee employee)
@@ -32,18 +32,18 @@ namespace TalentoPlus.Infrastructure.Services
             var tokenHandler = new JwtSecurityTokenHandler();
             var key = Encoding.ASCII.GetBytes(_securityKey);
             
-            // Claims: Información que se incluye en el token
+            // Claims: Information included in the token
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(new[]
                 {
-                    // Claim principal para identificar al usuario
+                    // Main claim to identify the user
                     new Claim(ClaimTypes.NameIdentifier, employee.Id.ToString()),
                     new Claim(ClaimTypes.Name, employee.Email),
-                    new Claim(ClaimTypes.Role, "Employee"), // Rol para diferenciar del Admin
+                    new Claim(ClaimTypes.Role, "Employee"), // Role to differentiate from Admin
                     new Claim("DocumentNumber", employee.DocumentNumber)
                 }),
-                // El token expira en 7 días
+                // The token expires in 7 days
                 Expires = DateTime.UtcNow.AddDays(7),
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature),
                 Issuer = _issuer,

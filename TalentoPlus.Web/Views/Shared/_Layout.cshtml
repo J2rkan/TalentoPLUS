@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - TalentoPlus</title>
@@ -132,28 +133,28 @@
                     <span>Empleados</span>
                 </a>
             </div>
-            <div class="nav-item">
-                <a href="#">
+            <div class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Departments" ? "active" : "")">
+                <a href="/Departments">
                     <i class="bi bi-building"></i>
                     <span>Departamentos</span>
                 </a>
             </div>
-            <div class="nav-item">
-                <a href="#">
+            <div class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "JobTitles" ? "active" : "")">
+                <a href="/JobTitles">
                     <i class="bi bi-briefcase"></i>
                     <span>Cargos</span>
                 </a>
             </div>
-            <div class="nav-item">
-                <a href="#">
+            <div class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "EducationLevels" ? "active" : "")">
+                <a href="/EducationLevels">
                     <i class="bi bi-mortarboard"></i>
                     <span>Niveles Educativos</span>
                 </a>
             </div>
             
             <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
-                <div class="nav-item">
-                    <a href="#">
+                <div class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Settings" ? "active" : "")">
+                    <a href="/Settings">
                         <i class="bi bi-gear"></i>
                         <span>Configuración</span>
                     </a>

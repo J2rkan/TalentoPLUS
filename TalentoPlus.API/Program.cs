@@ -9,28 +9,28 @@ using TalentoPlus.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configuración de CORS para permitir que la Web App acceda a la API
+// CORS configuration to allow Web App access to API
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("CorsPolicy",
-        builder => builder.AllowAnyOrigin() // Permitir cualquier origen (ej: Web App)
+        builder => builder.AllowAnyOrigin() // Allow any origin (e.g., Web App)
                           .AllowAnyMethod()
                           .AllowAnyHeader());
 });
 
-// 1. Configuración de la Base de Datos (PostgreSQL)
-// La cadena de conexión se leerá de la configuración (appsettings.json o variables de entorno)
+// 1. Database Configuration (PostgreSQL)
+// Connection string will be read from configuration (appsettings.json or environment variables)
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"),
-        b => b.MigrationsAssembly("TalentoPlus.Infrastructure"))); // Importante para las migraciones
+        b => b.MigrationsAssembly("TalentoPlus.Infrastructure"))); // Important for migrations
 
-// 2. Configuración de ASP.NET Core Identity (Para el Administrador)
+// 2. ASP.NET Core Identity Configuration (For Admin)
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddDefaultTokenProviders();
 
-// 3. Configuración de Servicios de Clean Architecture
-builder.Services.AddCoreServices(builder.Configuration); // Extensión que acabamos de crear
+// 3. Clean Architecture Services Configuration
+builder.Services.AddCoreServices(builder.Configuration); // Extension we just created
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -38,7 +38,7 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Configuración del Pipeline HTTP
+// HTTP Pipeline Configuration
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -52,15 +52,15 @@ if (app.Environment.IsDevelopment())
 // For this fix, let's just move it to root.
 
 // app.UseHttpsRedirection();
-app.UseRouting(); // Importante para que CORS funcione
+app.UseRouting(); // Important for CORS to work
 
-app.UseCors("CorsPolicy"); // Usar la política de CORS definida
+app.UseCors("CorsPolicy"); // Use defined CORS policy
 
 app.UseAuthorization();
 
 app.MapControllers();
 
-// 4. Aplicar Migraciones al iniciar la aplicación (Opcional en Prod, pero útil en Dev)
+// 4. Apply Migrations on app start (Optional in Prod, but useful in Dev)
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();

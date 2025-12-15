@@ -3,6 +3,13 @@ WORKDIR /app
 EXPOSE 80
 EXPOSE 443
 
+# Install dependencies for System.Drawing and PdfSharp
+RUN apt-get update && apt-get install -y \
+    libgdiplus \
+    fontconfig \
+    fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 COPY ["TalentoPlus.Web/TalentoPlus.Web.csproj", "TalentoPlus.Web/"]

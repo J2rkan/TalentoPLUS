@@ -133,6 +133,7 @@ public class EmployeesController : Controller
             $"[{DateTime.Now}] IMPORT METHOD CALLED\n");
             
         Console.WriteLine("=== IMPORT STARTED ===");
+        System.IO.File.AppendAllText("/tmp/import_debug.log", $"[{DateTime.Now}] IMPORT STARTED\n");
         
         if (file == null || file.Length == 0)
         {

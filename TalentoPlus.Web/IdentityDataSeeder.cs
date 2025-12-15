@@ -3,12 +3,12 @@ using System.Threading.Tasks;
 
 namespace TalentoPlus.Web.Data;
 
-// Clase estática para asegurar la creación del usuario administrador y los roles iniciales.
+// Static class to ensure the creation of the administrator user and initial roles.
 public static class IdentityDataSeeder
 {
     private const string AdminRole = "Administrator";
     private const string AdminEmail = "admin@talentoplus.com";
-    private const string AdminPassword = "Admin123!"; // Credencial definida en el README
+    private const string AdminPassword = "Admin123!"; // Credential defined in the README
 
     public static async Task SeedRolesAsync(RoleManager<IdentityRole> roleManager)
     {
@@ -20,7 +20,7 @@ public static class IdentityDataSeeder
 
     public static async Task SeedAdminUserAsync(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
     {
-        // 1. Crear el usuario Administrador si no existe
+        // 1. Create the Administrator user if it does not exist
         var adminUser = await userManager.FindByEmailAsync(AdminEmail);
 
         if (adminUser == null)
@@ -29,21 +29,21 @@ public static class IdentityDataSeeder
             {
                 UserName = AdminEmail,
                 Email = AdminEmail,
-                EmailConfirmed = true // Confirmado para login inmediato
+                EmailConfirmed = true // Confirmed for immediate login
             };
 
-            // Manejo de Error: Usamos try-catch para la operación de creación de usuario
+            // Error Handling: We use try-catch for the user creation operation
             var result = await userManager.CreateAsync(adminUser, AdminPassword);
             
             if (result.Succeeded)
             {
-                // 2. Asignar el rol de Administrador
+                // 2. Assign the Administrator role
                 await userManager.AddToRoleAsync(adminUser, AdminRole);
                 Console.WriteLine("[INFO] Default Administrator user created.");
             }
             else
             {
-                // Error: La contraseña no cumple con los requisitos, etc.
+                // Error: Password does not meet requirements, etc.
                 Console.WriteLine($"[FATAL ERROR] Failed to create Admin user: {string.Join(", ", result.Errors.Select(e => e.Description))}");
             }
         }
